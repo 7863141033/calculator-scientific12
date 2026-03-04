@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator">
+            <div class="display-panel">
+                <div class="history-display" id="historyDisplay">0</div>
+                <input type="text" class="main-display" id="display" value="0" readonly>
+            </div>
+
+            <button class="btn-clear" onclick="clearDisplay()">AC</button>
+            <button class="btn-operator" onclick="appendOperator('/')" title="Divide">&divide;</button>
+            <button class="btn-operator" onclick="appendOperator('*')" title="Multiply">&times;</button>
+            <button class="btn-operator" onclick="deleteLast()" title="Delete">&larr;</button>
+
+            <button class="btn-number" onclick="appendNumber('7')">7</button>
+            <button class="btn-number" onclick="appendNumber('8')">8</button>
+            <button class="btn-number" onclick="appendNumber('9')">9</button>
+            <button class="btn-operator" onclick="appendOperator('-')" title="Subtract">&minus;</button>
+
+            <button class="btn-number" onclick="appendNumber('4')">4</button>
+            <button class="btn-number" onclick="appendNumber('5')">5</button>
+            <button class="btn-number" onclick="appendNumber('6')">6</button>
+            <button class="btn-operator" onclick="appendOperator('+')" title="Add">+</button>
+
+            <button class="btn-number" onclick="appendNumber('1')">1</button>
+            <button class="btn-number" onclick="appendNumber('2')">2</button>
+            <button class="btn-number" onclick="appendNumber('3')">3</button>
+            <button class="btn-operator" onclick="toggleSign()" title="Toggle Sign">±</button>
+
+            <button class="btn-number btn-zero" onclick="appendNumber('0')">0</button>
+            <button class="btn-number" onclick="appendNumber('.')">.</button>
+            <button class="btn-equals" onclick="calculate()">=</button>
+
+            <div class="scientific-buttons">
+                <button class="btn-scientific" onclick="appendFunction('sin(')">sin</button>
+                <button class="btn-scientific" onclick="appendFunction('cos(')">cos</button>
+                <button class="btn-scientific" onclick="appendFunction('tan(')">tan</button>
+                <button class="btn-scientific" onclick="appendFunction('sqrt(')">√</button>
+                <button class="btn-scientific" onclick="appendFunction('log(')">log</button>
+                <button class="btn-scientific" onclick="appendFunction('ln(')">ln</button>
+                <button class="btn-scientific" onclick="appendPower()">x²</button>
+                <button class="btn-scientific" onclick="appendPower2()">xʸ</button>
+                <button class="btn-scientific" onclick="usePi()">π</button>
+                <button class="btn-scientific" onclick="useE()">e</button>
+                <button class="btn-scientific" onclick="appendFunction('1/(')">1/x</button>
+                <button class="btn-scientific" onclick="appendFunction('abs(')">|x|</button>
+            </div>
+        </div>
+
+        <div class="history-panel">
+            <h3>History</h3>
+            <div class="history-list" id="historyList"></div>
+            <button class="btn-clear-history" onclick="clearHistory()">Clear History</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
